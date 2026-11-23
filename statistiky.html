@@ -3,20 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Biografie českého hokejového brankáře Pavla Francouze.">
-    <title>Bio | Pavel Francouz</title>
-    <link rel="icon" type="image/png" href="img/favicon.png">
+    <meta name="description" content="Kompletní hokejové statistiky Pavla Francouze – NHL, AHL, KHL, Tipsport extraliga, 1. liga a reprezentace.">
+    <title>Statistiky | Pavel Francouz</title>
+    <link rel="icon" type="image/png" href="img/pflogo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/statistiky.css">
 </head>
 <body>
 
     <header class="site-header">
         <div class="header-container">
             <a href="index.html" class="logo" aria-label="Pavel Francouz – úvodní stránka">
-                <img src="img/logo-pf.png" alt="Logo PF">
+                <img src="img/pflogo.png" alt="Logo PF">
                 <span class="print-site-name">Pavel Francouz – neoficiální web</span>
             </a>
 
@@ -26,10 +27,9 @@
 
             <nav class="main-nav" id="main-nav" aria-label="Hlavní navigace">
                 <ul>
-                    <!-- Zvýraznění aktivní stránky podle zadání -->
                     <li><a href="bio.html">Bio</a></li>
                     <li><a href="kariera.html">Kariéra</a></li>
-                    <li><a href="statistiky.html "class="active" aria-current="page">Statistiky</a></li>
+                    <li><a href="statistiky.html" class="active" aria-current="page">Statistiky</a></li>
                     <li><a href="galerie.html">Galerie</a></li>
                     <li><a href="kontakt.html">Kontakt</a></li>
                 </ul>
@@ -37,17 +37,265 @@
         </div>
     </header>
 
-    <main class="subpage-content">
-        <h1>Statistiky</h1>
-        <p>Obsah této sekce se připravuje.</p>
+    <main>
+        <!-- 1. SEKCE: HERO STATISTIKY (PŘED SCROLLOVÁNÍM) -->
+        <section class="stats-hero" aria-label="Souhrn kariérních statistik">
+            <div class="stats-hero-inner">
+                <div class="stats-hero-left">
+                    <h1 class="stats-title">Statistiky</h1>
+
+                    <!-- Blok NHL -->
+                    <div class="hero-stat-group">
+                        <h2 class="hero-group-title">NHL</h2>
+                        <div class="hero-stat-pair">
+                            <div class="hero-metric">
+                                <span class="metric-label">Vychytaných nul</span>
+                                <span class="metric-value" id="hero-nhl-so" data-target="6">
+                                    <span class="leading-zero">000</span>6
+                                </span>
+                            </div>
+                            <div class="hero-divider" aria-hidden="true"></div>
+                            <div class="hero-metric">
+                                <span class="metric-label">Odehraných zápasů</span>
+                                <span class="metric-value" id="hero-nhl-gp" data-target="86">
+                                    <span class="leading-zero">00</span>86
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Blok Všechny ligové soutěže -->
+                    <div class="hero-stat-group">
+                        <h2 class="hero-group-title">Všechny ligové soutěže</h2>
+                        <div class="hero-stat-pair">
+                            <div class="hero-metric">
+                                <span class="metric-label">Vychytaných nul</span>
+                                <span class="metric-value" id="hero-all-so" data-target="49">
+                                    <span class="leading-zero">00</span>49
+                                </span>
+                            </div>
+                            <div class="hero-divider" aria-hidden="true"></div>
+                            <div class="hero-metric">
+                                <span class="metric-label">Odehraných zápasů</span>
+                                <span class="metric-value" id="hero-all-gp" data-target="524">
+                                    <span class="leading-zero">0</span>524
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="hero-note">Zahrnuje základní části i play-off (NHL, AHL, KHL, Extraliga, 1. liga, baráž a 2. liga).</p>
+                </div>
+
+                <div class="stats-hero-right">
+                    <img src="img/statistiky_stranka.png" alt="Pavel Francouz – portrét brankáře" class="stats-portrait">
+                </div>
+            </div>
+
+            <a href="#podrobne-statistiky" class="scroll-cue" aria-label="Přejít na podrobné statistiky">
+                <span>Podrobné statistiky</span>
+                <span class="scroll-arrow" aria-hidden="true">↓</span>
+            </a>
+        </section>
+
+        <!-- 2. SEKCE: PODROBNÉ STATISTIKY + POKROČILÉ FILTROVÁNÍ -->
+        <section id="podrobne-statistiky" class="stats-section reveal">
+            <div class="stats-container">
+                <div class="section-header">
+                    <span class="section-kicker">Kariéra po sezónách (2008 – 2023)</span>
+                    <h2>Podrobné statistiky</h2>
+                </div>
+
+                <!-- Filtrační panel -->
+                <div class="filter-panel" aria-label="Filtry sezónních statistik">
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <span class="filter-label">Soutěž</span>
+                            <div class="pill-group" id="league-pills" role="group" aria-label="Filtr podle soutěže">
+                                <button type="button" class="filter-pill active" data-league="all">Všechny</button>
+                                <button type="button" class="filter-pill" data-league="NHL">NHL</button>
+                                <button type="button" class="filter-pill" data-league="AHL">AHL</button>
+                                <button type="button" class="filter-pill" data-league="KHL">KHL</button>
+                                <button type="button" class="filter-pill" data-league="Extraliga">Extraliga</button>
+                                <button type="button" class="filter-pill" data-league="1. liga">1. liga / 2. liga</button>
+                                <button type="button" class="filter-pill" data-league="Reprezentace">Reprezentace</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-row filter-controls-grid">
+                        <div class="filter-group">
+                            <span class="filter-label">Fáze sezóny</span>
+                            <div class="pill-group" id="phase-pills" role="group" aria-label="Filtr podle fáze sezóny">
+                                <button type="button" class="filter-pill active" data-phase="all">Vše</button>
+                                <button type="button" class="filter-pill" data-phase="Základní část">Základní část</button>
+                                <button type="button" class="filter-pill" data-phase="Play-off">Play-off / Baráž</button>
+                                <button type="button" class="filter-pill" data-phase="Turnaj">Turnaje</button>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label" for="team-filter">Klub / tým</label>
+                            <select id="team-filter" class="filter-select">
+                                <option value="all">Všechny kluby</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label" for="sv-slider">
+                                Min. úspěšnost: <strong id="sv-slider-value">80,0 %</strong>
+                            </label>
+                            <input type="range" id="sv-slider" class="filter-range" min="0" max="96" step="0.5" value="0">
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label" for="career-search">Hledat (sezóna, klub, úspěch)</label>
+                            <input type="search" id="career-search" class="filter-input" placeholder="Např. Litvínov, 2021, Stanley...">
+                        </div>
+                    </div>
+
+                    <div class="filter-footer">
+                        <span id="career-count" class="result-badge">Zobrazeno 36 záznamů</span>
+                        <button type="button" id="reset-career-filters" class="btn-reset">Vymazat filtry</button>
+                    </div>
+                </div>
+
+                <!-- Živé přepočítávané KPI karty -->
+                <div class="kpi-grid" id="kpi-grid">
+                    <article class="kpi-card">
+                        <span class="kpi-label">Zápasy (Z)</span>
+                        <span class="kpi-value" id="kpi-gp">0</span>
+                    </article>
+                    <article class="kpi-card">
+                        <span class="kpi-label">Výhry (V)</span>
+                        <span class="kpi-value" id="kpi-wins">0</span>
+                    </article>
+                    <article class="kpi-card">
+                        <span class="kpi-label">Čistá konta (SO)</span>
+                        <span class="kpi-value kpi-gold" id="kpi-so">0</span>
+                    </article>
+                    <article class="kpi-card">
+                        <span class="kpi-label">Prům. úspěšnost (SV%)</span>
+                        <span class="kpi-value kpi-accent" id="kpi-sv">0,0 %</span>
+                    </article>
+                    <article class="kpi-card">
+                        <span class="kpi-label">Prům. obdržených gólů (GAA)</span>
+                        <span class="kpi-value" id="kpi-gaa">0,00</span>
+                    </article>
+                </div>
+
+                <!-- Animované grafy úspěšnosti podle soutěže -->
+                <div class="bars-panel">
+                    <h3>Srovnání úspěšnosti zákroků (SV%) podle vybraných soutěží</h3>
+                    <div class="league-bars" id="league-bars"></div>
+                </div>
+
+                <!-- Řaditelná tabulka sezón -->
+                <div class="table-wrapper">
+                    <table class="stats-table" id="career-table">
+                        <thead>
+                            <tr>
+                                <th data-sort="season" class="sortable active-sort" data-dir="desc">Sezóna <span class="sort-icon">↓</span></th>
+                                <th data-sort="team" class="sortable">Tým <span class="sort-icon">↕</span></th>
+                                <th data-sort="league" class="sortable">Soutěž <span class="sort-icon">↕</span></th>
+                                <th data-sort="phase" class="sortable">Fáze <span class="sort-icon">↕</span></th>
+                                <th data-sort="gp" class="sortable num">Z <span class="sort-icon">↕</span></th>
+                                <th data-sort="w" class="sortable num">V <span class="sort-icon">↕</span></th>
+                                <th data-sort="l" class="sortable num">P <span class="sort-icon">↕</span></th>
+                                <th data-sort="so" class="sortable num">SO <span class="sort-icon">↕</span></th>
+                                <th data-sort="gaa" class="sortable num">GAA <span class="sort-icon">↕</span></th>
+                                <th data-sort="sv" class="sortable num">SV% <span class="sort-icon">↕</span></th>
+                                <th>Poznámka / úspěch</th>
+                            </tr>
+                        </thead>
+                        <tbody id="career-tbody">
+                            <!-- Naplní JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <noscript>
+                    <p class="noscript-note">Pro interaktivní filtrování, animace a řazení tabulek zapněte JavaScript.</p>
+                </noscript>
+            </div>
+        </section>
+
+        <!-- 3. SEKCE: DATABÁZE ZÁPASŮ -->
+        <section id="databaze-zapasu" class="stats-section stats-section-alt reveal">
+            <div class="stats-container">
+                <div class="section-header">
+                    <span class="section-kicker">Zápasový log &amp; klíčové milníky</span>
+                    <h2>Databáze zápasů</h2>
+                    <p class="section-subtitle">
+                        Přehled vybraných a milníkových utkání kariéry podle vzoru Hokej.cz. Databázi lze filtrovat podle soutěže, fáze, čistých kont i soupeře.
+                    </p>
+                </div>
+
+                <!-- Filtry databáze zápasů -->
+                <div class="filter-panel" aria-label="Filtry databáze zápasů">
+                    <div class="filter-row filter-controls-grid">
+                        <div class="filter-group">
+                            <span class="filter-label">Soutěž</span>
+                            <div class="pill-group" id="match-league-pills" role="group" aria-label="Soutěž zápasu">
+                                <button type="button" class="filter-pill active" data-match-league="all">Vše</button>
+                                <button type="button" class="filter-pill" data-match-league="NHL">NHL</button>
+                                <button type="button" class="filter-pill" data-match-league="KHL">KHL</button>
+                                <button type="button" class="filter-pill" data-match-league="Extraliga">Extraliga</button>
+                                <button type="button" class="filter-pill" data-match-league="Reprezentace">Reprezentace</button>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label" for="match-search">Hledat soupeře, datum nebo milník</label>
+                            <input type="search" id="match-search" class="filter-input" placeholder="Např. Edmonton, debut, nula...">
+                        </div>
+
+                        <div class="filter-group filter-toggle-wrap">
+                            <span class="filter-label">Speciální filtr</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="match-only-so">
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-text">Jen vychytané nuly (SO)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-footer">
+                        <span id="match-count" class="result-badge">Zobrazeno 0 zápasů</span>
+                        <button type="button" id="reset-match-filters" class="btn-reset">Vymazat filtry</button>
+                    </div>
+                </div>
+
+                <!-- Tabulka databáze zápasů -->
+                <div class="table-wrapper">
+                    <table class="stats-table" id="matches-table">
+                        <thead>
+                            <tr>
+                                <th>Datum</th>
+                                <th>Sezóna</th>
+                                <th>Soutěž</th>
+                                <th>Fáze</th>
+                                <th>Zápas</th>
+                                <th class="num">Výsledek</th>
+                                <th class="num">Čisté konto</th>
+                                <th>Význam / poznámka</th>
+                            </tr>
+                        </thead>
+                        <tbody id="matches-tbody">
+                            <!-- Naplní JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer">
-        <p>2026 Daniel Svoboda | Zdroje: EliteProspects, NHL.com</p>
+        <p>2026 Daniel Svoboda | Zdroje: Hokej.cz, EliteProspects, NHL.com</p>
     </footer>
 
     <button id="back-to-top" class="back-to-top" aria-label="Zpět nahoru" title="Zpět nahoru">↑</button>
 
     <script src="js/script.js"></script>
+    <script src="js/statistiky.js"></script>
 </body>
 </html>
