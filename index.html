@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fanouškovský web o českém hokejovém brankáři Pavlu Francouzovi – biografie, kariéra, statistiky a galerie.">
+    <title>Úvod | Pavel Francouz</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <!-- Písmo Montserrat z Google Fonts pro čistý sportovní vzhled -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo" aria-label="Pavel Francouz – úvodní stránka">
+                <img src="img/logo-pf.png" alt="Logo PF">
+                <span class="print-site-name">Pavel Francouz – neoficiální web</span>
+            </a>
+
+            <!-- Tlačítko pro mobilní menu (ovládané přes JS) -->
+            <button class="menu-toggle" id="menu-toggle" aria-label="Otevřít navigaci" aria-expanded="false">
+                ☰
+            </button>
+
+            <nav class="main-nav" id="main-nav" aria-label="Hlavní navigace">
+                <ul>
+                    <li><a href="bio.html">Bio</a></li>
+                    <li><a href="kariera.html">Kariéra</a></li>
+                    <li><a href="statistiky.html">Statistiky</a></li>
+                    <li><a href="galerie.html">Galerie</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Skrytý H1 pro splnění zadání a přístupnost (při vypnutém CSS se zobrazí) -->
+        <h1 class="sr-only">Pavel Francouz – hokejový brankář</h1>
+
+        <!-- 1. SEKCE: Ozdobný úvodní obrázek přes celou obrazovku -->
+        <section class="hero" aria-label="Úvodní banner">
+            <img src="img/hero-pf.jpg" alt="Pavel Francouz v brankářské výstroji Colorado Avalanche" class="hero-img">
+        </section>
+
+        <!-- 2. SEKCE: Tři klikací obrázky po odscrollování dolů -->
+        <section class="nav-cards" aria-label="Hlavní sekce webu">
+            <a href="bio.html" class="card">
+                <img src="img/karta-bio.jpg" alt="Přejít na sekci Bio">
+                <!-- Pokud máš text už přímo v obrázku, nech třídu sr-only.
+                     Pokud chceš text vykreslit přes HTML/CSS, smaž třídu sr-only. -->
+                <span class="card-label sr-only">Bio</span>
+            </a>
+
+            <a href="kariera.html" class="card">
+                <img src="img/karta-kariera.jpg" alt="Přejít na sekci Kariéra">
+                <span class="card-label sr-only">Kariéra</span>
+            </a>
+
+            <a href="statistiky.html" class="card">
+                <img src="img/karta-statistiky.jpg" alt="Přejít na sekci Statistiky">
+                <span class="card-label sr-only">Statistiky</span>
+            </a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>2026 Pavel Francouz | Zdroje: EliteProspects, NHL.com</p>
+    </footer>
+
+    <!-- Tlačítko pro rychlý návrat nahoru (JS funkce) -->
+    <button id="back-to-top" class="back-to-top" aria-label="Zpět nahoru" title="Zpět nahoru">↑</button>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
