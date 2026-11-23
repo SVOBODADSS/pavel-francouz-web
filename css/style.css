@@ -52,13 +52,17 @@ body {
 }
 
 .header-container {
-    max-width: 1400px;
+    width: 100%;
     height: 100%;
-    margin: 0 auto;
-    padding: 0 2rem;
-    display: flex;
+    padding: 0 3rem;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
+}
+
+.logo {
+    grid-column: 1;
+    justify-self: start;
 }
 
 .logo img {
@@ -76,10 +80,15 @@ body {
     display: none;
 }
 
+.main-nav {
+    grid-column: 2;
+    justify-self: center;
+}
+
 .main-nav ul {
     list-style: none;
     display: flex;
-    gap: 2.5rem;
+    gap: clamp(1.5rem, 4vw, 4.5rem);
 }
 
 .main-nav a {
@@ -169,6 +178,7 @@ main {
 
 /* === OBSAH PODSTRÁNEK === */
 .subpage-content {
+    width: 100%;
     max-width: 1100px;
     margin: 0 auto;
     padding: 3rem 2rem;
@@ -177,9 +187,10 @@ main {
 .subpage-content h1 {
     font-size: 2.2rem;
     text-transform: uppercase;
-    margin-bottom: 1.5rem;
+    width: fit-content;
+    margin: 0 auto 1.5rem auto;
+    text-align: center;
     border-bottom: 3px solid var(--accent);
-    display: inline-block;
     padding-bottom: 0.3rem;
 }
 
