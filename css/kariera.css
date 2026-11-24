@@ -1,0 +1,626 @@
+/* === BARVY PRO STRÁNKU KARIÉRA === */
+:root {
+    --burgundy: #b8324a;
+    --burgundy-glow: rgba(184, 50, 74, 0.45);
+    --timeline-line: rgba(56, 189, 248, 0.22);
+    --timeline-glow: #38bdf8;
+    --gold: #c9ae6d;
+    --surface: #0e1628;
+}
+
+/* === PŘEPÍNAČ KARIÉRA / ÚSPĚCHY === */
+.career-subnav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2.5rem;
+    background-color: #0d1322;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0 1.5rem;
+}
+
+.subnav-tab {
+    position: relative;
+    font-family: inherit;
+    font-size: clamp(1.1rem, 2vw, 1.45rem);
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: none;
+    border: none;
+    padding: 1.35rem 0.6rem;
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.subnav-tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    background-color: var(--burgundy);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.subnav-tab:hover {
+    color: var(--burgundy);
+}
+
+.subnav-tab.active {
+    color: var(--burgundy);
+}
+
+.subnav-tab.active::after {
+    transform: scaleX(1);
+}
+
+/* === PŘEPÍNÁNÍ PANELŮ (BEZ JS JSOU VIDĚT OBA) === */
+.js-enabled .tab-panel {
+    display: none;
+}
+
+.js-enabled .tab-panel.active {
+    display: block;
+    animation: panelFadeIn 0.45s ease both;
+}
+
+@keyframes panelFadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* === 1. ČASOVÁ OSA (PODLE MOCKUPU) === */
+.timeline-wrapper {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 4rem 2rem 5rem 2rem;
+}
+
+.timeline {
+    position: relative;
+    padding: 1rem 0 2rem 0;
+}
+
+/* Svislá osa přesně uprostřed */
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        var(--timeline-line) 5%,
+        var(--timeline-line) 95%,
+        transparent 100%
+    );
+}
+
+/* Svítící progress linka řízená scrollováním */
+.timeline-progress {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2px;
+    height: 0;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, rgba(56, 189, 248, 0.3), var(--timeline-glow));
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+    z-index: 1;
+    transition: height 0.12s linear;
+}
+
+.timeline-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 48px 1fr;
+    align-items: center;
+    z-index: 2;
+}
+
+/* Přirozené diagonální přesazení jako v mockupu */
+.timeline-item + .timeline-item {
+    margin-top: -2.8rem;
+}
+
+/* Animace příjezdu při scrollování (aktivní jen se zapnutým JS) */
+.js-enabled .timeline-item {
+    opacity: 0;
+    transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-enabled .timeline-item.left {
+    transform: translateX(-32px);
+}
+
+.js-enabled .timeline-item.right {
+    transform: translateX(32px);
+}
+
+.js-enabled .timeline-item.in-view {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.timeline-item.left .timeline-content {
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1.5rem;
+    padding-right: 0.6rem;
+}
+
+.timeline-item.right .timeline-content {
+    grid-column: 3;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1.5rem;
+    padding-left: 0.6rem;
+}
+
+/* Svítící bílý bod na ose */
+.timeline-dot {
+    grid-column: 2;
+    justify-self: center;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    box-shadow:
+        0 0 0 5px rgba(56, 189, 248, 0.18),
+        0 0 14px var(--timeline-glow),
+        0 0 26px rgba(56, 189, 248, 0.65);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-item:hover .timeline-dot {
+    transform: scale(1.3);
+    box-shadow:
+        0 0 0 7px rgba(56, 189, 248, 0.28),
+        0 0 18px #ffffff,
+        0 0 32px var(--timeline-glow);
+}
+
+.timeline-year {
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Karta s fotkou a názvem klubu */
+.timeline-card {
+    background: none;
+    border: none;
+    padding: 0;
+    text-align: center;
+    cursor: pointer;
+    width: 100%;
+    max-width: 390px;
+    font-family: inherit;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    transition: transform 0.3s ease;
+}
+
+.timeline-card:hover,
+.timeline-card:focus-visible {
+    transform: translateY(-5px);
+    outline: none;
+}
+
+.card-img-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #0b1324;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-card:hover .card-img-box,
+.timeline-card:focus-visible .card-img-box {
+    border-color: rgba(56, 189, 248, 0.65);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 22px rgba(56, 189, 248, 0.22);
+}
+
+.card-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timeline-card:hover .card-img-box img {
+    transform: scale(1.06);
+}
+
+.card-hint {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background-color: rgba(7, 12, 23, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.timeline-card:hover .card-hint,
+.timeline-card:focus-visible .card-hint {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.club-name {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: color 0.25s ease;
+}
+
+.timeline-card:hover .club-name {
+    color: #ffffff;
+}
+
+/* === 2. ZÁLOŽKA ÚSPĚCHY === */
+.achievements-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem 5rem 2rem;
+}
+
+.achievements-block + .achievements-block {
+    margin-top: 3.5rem;
+}
+
+.achievements-heading {
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--gold);
+    margin-bottom: 1.6rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(201, 174, 109, 0.25);
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.4rem;
+}
+
+.trophy-card {
+    background: linear-gradient(155deg, #10192d, #0a101f);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    padding: 1.6rem;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.trophy-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(201, 174, 109, 0.45);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+}
+
+.trophy-highlight {
+    border-color: rgba(201, 174, 109, 0.32);
+    background: linear-gradient(155deg, rgba(184, 50, 74, 0.14), #0a101f 65%);
+}
+
+.trophy-year {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #070c17;
+    background-color: var(--gold);
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.85rem;
+}
+
+.trophy-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+}
+
+.trophy-team {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--burgundy);
+    margin-bottom: 0.7rem;
+}
+
+.trophy-desc {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+}
+
+.awards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.award-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    align-items: center;
+    gap: 1.2rem;
+    background-color: var(--surface);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-left: 3px solid var(--burgundy);
+    border-radius: 10px;
+    padding: 1rem 1.35rem;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.award-row:hover {
+    background-color: #13203b;
+    transform: translateX(4px);
+}
+
+.award-season {
+    font-weight: 800;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+}
+
+.award-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.award-info span {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+/* === MODÁLNÍ OKNO DETAILU KLUBU === */
+.career-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+}
+
+.career-modal[hidden] {
+    display: none;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(4, 7, 15, 0.82);
+    backdrop-filter: blur(5px);
+    animation: fadeOnly 0.25s ease;
+}
+
+.modal-dialog {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 620px;
+    background-color: #0e1628;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background-color: rgba(7, 12, 23, 0.78);
+    color: #fff;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.modal-close:hover {
+    background-color: var(--burgundy);
+    transform: rotate(90deg);
+}
+
+.modal-img-wrap {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background-color: #000;
+}
+
+.modal-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.modal-league {
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background-color: var(--burgundy);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.modal-body {
+    padding: 1.6rem 1.8rem 1.9rem 1.8rem;
+}
+
+.modal-years {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+    margin-bottom: 0.3rem;
+}
+
+.modal-body h3 {
+    font-size: 1.55rem;
+    margin-bottom: 0.8rem;
+}
+
+.modal-stats {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--timeline-glow);
+    background-color: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.modal-desc {
+    font-size: 0.94rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+}
+
+@keyframes fadeOnly {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: scale(0.94) translateY(12px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* === RESPONZIVITA (MOBIL A TABLET) === */
+@media (max-width: 900px) {
+    .timeline-wrapper {
+        padding: 2.5rem 1.25rem 4rem 1.25rem;
+    }
+
+    /* Přesunutí osy k levému okraji */
+    .timeline::before,
+    .timeline-progress {
+        left: 18px;
+        transform: none;
+    }
+
+    .timeline-item {
+        grid-template-columns: 38px 1fr;
+        align-items: start;
+    }
+
+    .timeline-item + .timeline-item {
+        margin-top: 2.2rem;
+    }
+
+    .timeline-dot {
+        grid-column: 1;
+        grid-row: 1;
+        margin-top: 0.35rem;
+    }
+
+    .timeline-item.left .timeline-content,
+    .timeline-item.right .timeline-content {
+        grid-column: 2;
+        grid-row: 1;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 0.55rem;
+        padding: 0 0 0 0.75rem;
+    }
+
+    /* Na mobilu zobrazit rok vždy nad kartou */
+    .timeline-item.left .timeline-year {
+        order: -1;
+    }
+
+    .timeline-card {
+        max-width: 100%;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .award-row {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+    }
+}
+
+/* === TISKOVÝ STYL === */
+@media print {
+    .career-subnav,
+    .card-hint,
+    .career-modal {
+        display: none !important;
+    }
+
+    .js-enabled .tab-panel {
+        display: block !important;
+    }
+
+    .js-enabled .timeline-item {
+        opacity: 1 !important;
+        transform: none !important;
+        margin-top: 1rem !important;
+    }
+
+    .club-name,
+    .timeline-year,
+    .trophy-card,
+    .award-row {
+        color: #000 !important;
+        background: #fff !important;
+        border-color: #000 !important;
+    }
+}

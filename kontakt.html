@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Biografie českého hokejového brankáře Pavla Francouze.">
-    <title>Bio | Pavel Francouz</title>
-    <link rel="icon" type="image/png" href="img/favicon.png">
+    <meta name="description" content="Kontakt na správce fanouškovského webu o Pavlu Francouzovi a odkazy na jeho sociální sítě.">
+    <title>Kontakt | Pavel Francouz</title>
+    <link rel="icon" type="image/png" href="img/pflogo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/kontakt.css">
 </head>
 <body>
 
@@ -26,7 +27,6 @@
 
             <nav class="main-nav" id="main-nav" aria-label="Hlavní navigace">
                 <ul>
-                    <!-- Zvýraznění aktivní stránky podle zadání -->
                     <li><a href="bio.html">Bio</a></li>
                     <li><a href="kariera.html">Kariéra</a></li>
                     <li><a href="statistiky.html">Statistiky</a></li>
@@ -37,17 +37,176 @@
         </div>
     </header>
 
-    <main class="subpage-content">
-        <h1>Kontakt</h1>
-        <p>Obsah této sekce se připravuje.</p>
+    <main class="contact-page">
+        <section class="contact-hero">
+            <span class="contact-kicker">Sociální sítě &amp; správce webu</span>
+            <h1>Kontakt</h1>
+            <p class="contact-lead">
+                Našli jste v datech chybu, máte nápad na vylepšení webu nebo hledáte oficiální profily Pavla Francouze? Vše důležité najdete níže.
+            </p>
+        </section>
+
+        <section class="contact-grid-section" aria-label="Kontaktní údaje a formulář">
+            <div class="contact-grid">
+
+                <!-- LEVÝ SLOUPEC: SÍTĚ + SPRÁVCE -->
+                <div class="contact-info-col">
+
+                    <!-- Karta: Sociální sítě Pavla Francouze -->
+                    <article class="contact-card">
+                        <h2>Pavel Francouz na sítích</h2>
+                        <p class="card-desc">Odkazy na sociální sítě a oficiální hráčské databáze.</p>
+
+                        <div class="social-links">
+                            <!-- DOPLŇ PŘESNOU URL INSTAGRAMU -->
+                            <a href="https://www.instagram.com/francik3" target="_blank" rel="noopener noreferrer" class="social-item social-ig">
+                                <span class="social-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                    </svg>
+                                </span>
+                                <span class="social-text">
+                                    <strong>Instagram</strong>
+                                    <span>Fotky, aktuality a momentky ze zákulisí</span>
+                                </span>
+                                <span class="social-arrow" aria-hidden="true">↗</span>
+                            </a>
+
+                            <!-- DOPLŇ PŘESNOU URL FACEBOOKU -->
+                            <a href="https://www.facebook.com/Francik3/" target="_blank" rel="noopener noreferrer" class="social-item social-fb">
+                                <span class="social-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                    </svg>
+                                </span>
+                                <span class="social-text">
+                                    <strong>Facebook</strong>
+                                    <span>Příspěvky a informace pro fanoušky</span>
+                                </span>
+                                <span class="social-arrow" aria-hidden="true">↗</span>
+                            </a>
+
+                            <!-- Bonus: Hráčský profil na Hokej.cz -->
+                            <a href="https://www.hokej.cz/hrac/pavel-francouz/10326" target="_blank" rel="noopener noreferrer" class="social-item social-db">
+                                <span class="social-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                                    </svg>
+                                </span>
+                                <span class="social-text">
+                                    <strong>Profil na Hokej.cz</strong>
+                                    <span>Oficiální česká hokejová databáze</span>
+                                </span>
+                                <span class="social-arrow" aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Karta: Správce webu -->
+                    <article class="contact-card admin-card">
+                        <h2>Správce stránky</h2>
+                        <p class="card-desc">
+                            Tento web vznikl jako nekomerční školní projekt. S dotazy, opravami statistik nebo zpětnou vazbou se můžete obrátit přímo na autora.
+                        </p>
+
+                        <div class="admin-details">
+                            <div class="admin-row">
+                                <span class="admin-label">Autor webu</span>
+                                <span class="admin-value">Daniel Svoboda</span>
+                            </div>
+
+                            <div class="admin-row">
+                                <span class="admin-label">E-mail</span>
+                                <div class="email-action-row">
+                                    <a href="mailto:svobodad@vosis.cz" class="email-link" id="admin-email">svobodad@vosis.cz</a>
+                                    <button type="button" class="btn-copy" id="copy-email-btn" aria-label="Zkopírovat e-mailovou adresu">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                        </svg>
+                                        <span id="copy-email-text">Kopírovat</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- PRAVÝ SLOUPEC: KONTAKTNÍ FORMULÁŘ -->
+                <article class="contact-card form-card">
+                    <h2>Napište správci webu</h2>
+                    <p class="card-desc">Vyplňte formulář a zprávu zkontrolujeme a připravíme k odeslání na e-mail správce.</p>
+
+                    <form id="contact-form" class="contact-form" action="mailto:svobodad@vosis.cz" method="post" enctype="text/plain">
+                        <div class="form-field">
+                            <label for="sender-name">Vaše jméno *</label>
+                            <input type="text" id="sender-name" name="jmeno" placeholder="Např. Jan Novák" required minlength="2">
+                            <span class="field-error" id="error-name" aria-live="polite"></span>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="sender-email">Váš e-mail *</label>
+                            <input type="email" id="sender-email" name="email" placeholder="napr. jan.novak@email.cz" required>
+                            <span class="field-error" id="error-email" aria-live="polite"></span>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="sender-topic">Téma zprávy</label>
+                            <select id="sender-topic" name="tema">
+                                <option value="Zpětná vazba k webu">Zpětná vazba k webu</option>
+                                <option value="Nahlášení chyby ve statistikách">Nahlášení chyby ve statistikách</option>
+                                <option value="Tip na fotku nebo obsah">Tip na fotku nebo obsah</option>
+                                <option value="Jiný dotaz">Jiný dotaz</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <div class="label-row">
+                                <label for="sender-message">Zpráva *</label>
+                                <span class="char-counter" id="char-counter">0 / 500</span>
+                            </div>
+                            <textarea id="sender-message" name="zprava" rows="5" maxlength="500" placeholder="Napište svůj dotaz nebo připomínku..." required minlength="10"></textarea>
+                            <span class="field-error" id="error-message" aria-live="polite"></span>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Odeslat zprávu</button>
+                    </form>
+
+                    <!-- Potvrzení po úspěšné validaci (JS) -->
+                    <div class="form-success" id="form-success" hidden>
+                        <div class="success-icon" aria-hidden="true">✓</div>
+                        <h3>Zpráva je připravena</h3>
+                        <p id="success-summary"></p>
+                        <div class="success-actions">
+                            <a href="mailto:svobodad@vosis.cz" id="mailto-launch" class="btn-submit">Otevřít v e-mailu</a>
+                            <button type="button" id="reset-form-btn" class="btn-secondary">Napsat další zprávu</button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- POZNÁMKA O LICENCÍCH A ZDROJÍCH (HODÍ SE DO ZADÁNÍ) -->
+        <section class="project-notice" aria-label="Informace o projektu a zdrojích">
+            <div class="notice-box">
+                <strong>Upozornění:</strong> Jedná se o neoficiální fanouškovský a studentský web vytvořený výhradně pro vzdělávací účely. Statistická data vycházejí z veřejných databází Hokej.cz, EliteProspects a NHL.com.
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer">
-        <p>2026 Daniel Svoboda | Zdroje: EliteProspects, NHL.com</p>
+        <p>2026 Daniel Svoboda | Zdroje: Hokej.cz, EliteProspects, NHL.com</p>
     </footer>
 
     <button id="back-to-top" class="back-to-top" aria-label="Zpět nahoru" title="Zpět nahoru">↑</button>
 
     <script src="js/script.js"></script>
+    <script src="js/kontakt.js"></script>
 </body>
 </html>

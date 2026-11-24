@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Biografie českého hokejového brankáře Pavla Francouze.">
-    <title>Bio | Pavel Francouz</title>
-    <link rel="icon" type="image/png" href="img/favicon.png">
+    <meta name="description" content="Hokejová kariéra a největší úspěchy brankáře Pavla Francouze – od Plzně a Litvínova přes KHL až ke Stanley Cupu v Colorado Avalanche.">
+    <title>Kariéra | Pavel Francouz</title>
+    <link rel="icon" type="image/png" href="img/pflogo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/kariera.css">
 </head>
 <body>
 
@@ -26,7 +27,6 @@
 
             <nav class="main-nav" id="main-nav" aria-label="Hlavní navigace">
                 <ul>
-                    <!-- Zvýraznění aktivní stránky podle zadání -->
                     <li><a href="bio.html">Bio</a></li>
                     <li><a href="kariera.html" class="active" aria-current="page">Kariéra</a></li>
                     <li><a href="statistiky.html">Statistiky</a></li>
@@ -37,17 +37,356 @@
         </div>
     </header>
 
-    <main class="subpage-content">
-        <h1>Kariéra</h1>
-        <p>Obsah této sekce se připravuje.</p>
+    <main>
+        <h1 class="sr-only">Kariéra a úspěchy Pavla Francouze</h1>
+
+        <!-- PŘEPÍNAČ PODSEKCÍ PODLE MOCKUPU -->
+        <div class="career-subnav" role="tablist" aria-label="Sekce kariéry">
+            <button type="button" class="subnav-tab active" id="tab-kariera" role="tab" aria-selected="true" aria-controls="panel-kariera" data-tab="kariera">
+                Kariéra
+            </button>
+            <button type="button" class="subnav-tab" id="tab-uspechy" role="tab" aria-selected="false" aria-controls="panel-uspechy" data-tab="uspechy">
+                Úspěchy
+            </button>
+        </div>
+
+        <!-- 1. ZÁLOŽKA: ČASOVÁ OSA KARIÉRY -->
+        <section id="panel-kariera" class="tab-panel active" role="tabpanel" aria-labelledby="tab-kariera">
+            <div class="timeline-wrapper">
+                <div class="timeline" id="career-timeline">
+                    <!-- Svítící linka, která se při scrollování postupně rozsvěcí -->
+                    <div class="timeline-progress" id="timeline-progress" aria-hidden="true"></div>
+
+                    <!-- 1. COLORADO AVALANCHE (VLEVO) -->
+                    <article class="timeline-item left">
+                        <div class="timeline-content">
+                            <button type="button" class="timeline-card"
+                                data-club="Colorado Avalanche"
+                                data-years="2018–2023"
+                                data-league="NHL"
+                                data-img="img/colorado.jpeg"
+                                data-stats="86 zápasů (73 ZČ + 13 PO) | 52 výher | 6 nul | 91,7 % SV"
+                                data-desc="Vrchol kariéry v nejlepší lize světa. V roce 2018 podepsal smlouvu s Avalanche a postupně se vypracoval ve špičkového brankáře. V play-off 2022 zůstal neporažený (bilance 6–0, vychytaná nula ve finále konference proti Edmontonu) a výrazně pomohl Coloradu k zisku Stanley Cupu.">
+                                <div class="card-img-box">
+                                    <img src="img/colorado.jpeg" alt="Pavel Francouz v dresu Colorado Avalanche">
+                                    <span class="card-hint">Zobrazit detail</span>
+                                </div>
+                                <h2 class="club-name">Colorado Avalanche</h2>
+                            </button>
+                            <span class="timeline-year">2018–2023</span>
+                        </div>
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                    </article>
+
+                    <!-- 2. COLORADO EAGLES (VPRAVO) -->
+                    <article class="timeline-item right">
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">2018–2022</span>
+                            <button type="button" class="timeline-card"
+                                data-club="Colorado Eagles"
+                                data-years="2018–2022"
+                                data-league="AHL"
+                                data-img="img/eagles.jpg"
+                                data-stats="57 zápasů (53 ZČ + 4 PO) | 31 výher | 4 nuly | 91,9 % SV"
+                                data-desc="Farmářský tým Avalanche, kde se adaptoval na menší zámořské kluziště. V první sezóně 2018/19 odchytal 49 utkání, dostal nominaci na AHL All-Star Game a řekl si o pevné místo v NHL. V sezóně 2021/22 se zde krátce rozchytal po zranění (4 zápasy, 94,5 %).">
+                                <div class="card-img-box">
+                                    <img src="img/eagles.jpg" alt="Pavel Francouz v dresu Colorado Eagles">
+                                    <span class="card-hint">Zobrazit detail</span>
+                                </div>
+                                <h2 class="club-name">Colorado Eagles</h2>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 3. TRAKTOR ČELJABINSK (VLEVO) -->
+                    <article class="timeline-item left">
+                        <div class="timeline-content">
+                            <button type="button" class="timeline-card"
+                                data-club="Traktor Čeljabinsk"
+                                data-years="2015–2018"
+                                data-league="KHL"
+                                data-img="img/traktor.jpg"
+                                data-stats="101 zápasů (83 ZČ + 18 PO) | 10 nul | 94,4 % SV"
+                                data-desc="Po zisku extraligového titulu zamířil do ruské KHL, kde se během tří sezón stal absolutní brankářskou elitou. V ročníku 2016/17 ovládl statistiku úspěšnosti zákroků (95,3 %) a o rok později byl vyhlášen nejlepším brankářem celé KHL po postupu do finále Východní konference.">
+                                <div class="card-img-box">
+                                    <img src="img/traktor.jpg" alt="Pavel Francouz v dresu Traktoru Čeljabinsk">
+                                    <span class="card-hint">Zobrazit detail</span>
+                                </div>
+                                <h2 class="club-name">Traktor Čeljabinsk</h2>
+                            </button>
+                            <span class="timeline-year">2015–2018</span>
+                        </div>
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                    </article>
+
+                    <!-- 4. ČESKÁ REPREZENTACE (VPRAVO) -->
+                    <article class="timeline-item right">
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">2012–2018</span>
+                            <button type="button" class="timeline-card"
+                                data-club="Česká reprezentace"
+                                data-years="2012–2018"
+                                data-league="ZOH &amp; MS"
+                                data-img="img/cesko.jpg"
+                                data-stats="ZOH 2018 (4. místo) | Účastník MS 2013, 2016, 2017, 2018"
+                                data-desc="Dlouholetá opora národního týmu. Zúčastnil se několika světových šampionátů a jako jasná jednička odchytal všechny zápasy na zimních olympijských hrách 2018 v Pchjongčchangu, kde český tým vybojoval 4. místo.">
+                                <div class="card-img-box">
+                                    <img src="img/cesko.jpg" alt="Pavel Francouz v dresu české hokejové reprezentace">
+                                    <span class="card-hint">Zobrazit detail</span>
+                                </div>
+                                <h2 class="club-name">Česká reprezentace</h2>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 5. HC VERVA LITVÍNOV (VLEVO) -->
+                    <article class="timeline-item left">
+                        <div class="timeline-content">
+                            <button type="button" class="timeline-card"
+                                data-club="HC Verva Litvínov"
+                                data-years="2012–2015"
+                                data-league="Tipsport extraliga"
+                                data-img="img/litvinov.jpg"
+                                data-stats="166 zápasů (140 ZČ + 26 PO) | 20 nul | Mistr ELH 2015"
+                                data-desc="Klub, ve kterém se zapsal do historie českého hokeje. Dvakrát byl vyhlášen nejlepším brankářem Extraligy (2012/13 a 2014/15). V památném play-off 2015 dovedl Litvínov k prvnímu mistrovskému titulu v klubové historii, když v 7. finále na ledě Třince vychytal čisté konto (2:0) a získal cenu pro MVP play-off.">
+                                <div class="card-img-box">
+                                    <img src="img/litvinov.jpg" alt="Pavel Francouz v dresu HC Verva Litvínov">
+                                    <span class="card-hint">Zobrazit detail</span>
+                                </div>
+                                <h2 class="club-name">HC Verva Litvínov</h2>
+                            </button>
+                            <span class="timeline-year">2012–2015</span>
+                        </div>
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                    </article>
+
+                    <!-- 6. HC OCELÁŘI TŘINEC (VPRAVO) -->
+                    <article class="timeline-item right">
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">2011–2012</span>
+                            <button type="button" class="timeline-card"
+                                data-club="HC Oceláři Třinec"
+                                data-years="2011–2012"
+                                data-league="Tipsport extraliga"
+                                data-img="img/trinec.jpg"
+                                data-stats="1 zápas v Extralize (hostování)"
+                                data-desc="Krátkodobá extraligová výpomoc u tehdejšího úřadujícího mistra během působení v Ústí nad Labem. Paradoxně právě na ledě Třince pak o tři roky později oslavil s Litvínovem extraligový titul.">
+                                <div class="card-img-box">
+                                    <img src="img/trinec.jpg" alt="Pavel Francouz v dresu HC Oceláři Třinec">
+                                    <span class="card-hint">Zobrazit detail</span>
+                                </div>
+                                <h2 class="club-name">HC Oceláři Třinec</h2>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 7. HC SLOVAN ÚSTEČTÍ LVI (VLEVO) -->
+                    <article class="timeline-item left">
+                        <div class="timeline-content">
+                            <button type="button" class="timeline-card"
+                                data-club="HC Slovan Ústečtí Lvi"
+                                data-years="2010–2012"
+                                data-league="1. liga / Baráž"
+                                data-img="img/usti.jpg"
+                                data-stats="47 zápasů (31 ZČ + 10 PO + 6 Baráž) | 5 nul | Vítěz 1. ligy"
+                                data-desc="Klíčový krok k průlomu do dospělého hokeje. V sezóně 2010/11 vychytal Ústí prvenství v 1. lize (v play-off úspěšnost 94,4 %) a skvělými výkony zaujal i v napínavé baráži o Extraligu proti Mladé Boleslavi.">
+                                <div class="card-img-box">
+                                    <img src="img/usti.jpg" alt="Pavel Francouz v dresu HC Slovan Ústečtí Lvi">
+                                    <span class="card-hint">Zobrazit detail</span>
+                                </div>
+                                <h2 class="club-name">HC Slovan Ústečtí Lvi</h2>
+                            </button>
+                            <span class="timeline-year">2010–2012</span>
+                        </div>
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                    </article>
+
+                    <!-- 8. SK HORÁCKÁ SLAVIA TŘEBÍČ (VPRAVO) -->
+                    <article class="timeline-item right">
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">2009–2011</span>
+                            <button type="button" class="timeline-card"
+                                data-club="SK Horácká Slavia Třebíč"
+                                data-years="2009–2011"
+                                data-league="1. liga"
+                                data-img="img/trebic.jpg"
+                                data-stats="28 zápasů (19 ZČ + 9 PO) | 4 nuly | 95,2 % SV (2010/11)"
+                                data-desc="Velmi úspěšné hostování na Vysočině, kde sbíral cennou zápasovou praxi mezi dospělými. V sezóně 2010/11 zaznamenal mimořádnou úspěšnost zákroků 95,2 % a průměr 1,77 gólu na zápas – nejlepší čísla v celé 1. lize.">
+                                <div class="card-img-box">
+                                    <img src="img/trebic.jpg" alt="Pavel Francouz v dresu SK Horácká Slavia Třebíč">
+                                    <span class="card-hint">Zobrazit detail</span>
+                                </div>
+                                <h2 class="club-name">SK Horácká Slavia Třebíč</h2>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 9. HC TÁBOR (VLEVO) -->
+                    <article class="timeline-item left">
+                        <div class="timeline-content">
+                            <button type="button" class="timeline-card"
+                                data-club="HC Tábor"
+                                data-years="2009–2010"
+                                data-league="1. liga"
+                                data-img="img/tabor.jpg"
+                                data-stats="9 zápasů | 5 výher | 90,6 % SV | 2,42 GAA"
+                                data-desc="První delší prvoligová zkušenost mimo Plzeň. Jako devatenáctiletý brankář pomohl Táboru v devíti utkáních k pěti vítězstvím a potvrdil, že je připravený na pravidelný seniorský hokej.">
+                                <div class="card-img-box">
+                                    <img src="img/tabor.jpg" alt="Pavel Francouz v dresu HC Tábor">
+                                    <span class="card-hint">Zobrazit detail</span>
+                                </div>
+                                <h2 class="club-name">HC Tábor</h2>
+                            </button>
+                            <span class="timeline-year">2009–2010</span>
+                        </div>
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                    </article>
+
+                    <!-- 10. HC PLZEŇ (VPRAVO) -->
+                    <article class="timeline-item right">
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">2008–2010</span>
+                            <button type="button" class="timeline-card"
+                                data-club="HC Plzeň"
+                                data-years="2008–2010"
+                                data-league="Tipsport extraliga"
+                                data-img="img/plzen.jpg"
+                                data-stats="28 zápasů (23 ZČ + 5 PO) | Debut v 18 letech"
+                                data-desc="Mateřský klub, ve kterém hokejově vyrůstal. V listopadu 2008 si v pouhých osmnácti letech odbyl extraligový debut proti Slavii a už ve své premiérové sezóně zasáhl i do play-off (5 zápasů s úspěšností 94,1 %).">
+                                <div class="card-img-box">
+                                    <img src="img/plzen.jpg" alt="Pavel Francouz v dresu HC Plzeň">
+                                    <span class="card-hint">Zobrazit detail</span>
+                                </div>
+                                <h2 class="club-name">HC Plzeň</h2>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ZÁLOŽKA: ÚSPĚCHY A OCENĚNÍ -->
+        <section id="panel-uspechy" class="tab-panel" role="tabpanel" aria-labelledby="tab-uspechy">
+            <div class="achievements-container">
+                <div class="achievements-block">
+                    <h2 class="achievements-heading">Týmové úspěchy</h2>
+                    <div class="achievements-grid">
+                        <article class="trophy-card trophy-highlight">
+                            <span class="trophy-year">2022</span>
+                            <h3>Vítěz Stanley Cupu</h3>
+                            <p class="trophy-team">Colorado Avalanche (NHL)</p>
+                            <p class="trophy-desc">V play-off neprohrál jediný zápas (bilance 6–0) a vychytal čisté konto ve finále Západní konference proti Edmontonu.</p>
+                        </article>
+
+                        <article class="trophy-card trophy-highlight">
+                            <span class="trophy-year">2015</span>
+                            <h3>Mistr české Extraligy</h3>
+                            <p class="trophy-team">HC Verva Litvínov (ELH)</p>
+                            <p class="trophy-desc">První mistrovský titul v historii Litvínova. V rozhodujícím 7. zápase finále na ledě Třince vychytal nulu (2:0).</p>
+                        </article>
+
+                        <article class="trophy-card">
+                            <span class="trophy-year">2011</span>
+                            <h3>Vítěz 1. české ligy</h3>
+                            <p class="trophy-team">HC Slovan Ústečtí Lvi</p>
+                            <p class="trophy-desc">Suverénní cesta play-off (9 výher z 10 utkání, úspěšnost zákroků 94,4 %) a postup do baráže o Extraligu.</p>
+                        </article>
+
+                        <article class="trophy-card">
+                            <span class="trophy-year">2018</span>
+                            <h3>4. místo na ZOH</h3>
+                            <p class="trophy-team">Česká reprezentace (Pchjongčchang)</p>
+                            <p class="trophy-desc">Jasná jednička českého týmu na olympijském turnaji, odchytal všech 6 utkání včetně čtvrtfinálové výhry po nájezdech nad USA.</p>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="achievements-block">
+                    <h2 class="achievements-heading">Individuální ocenění</h2>
+                    <div class="awards-list">
+                        <div class="award-row">
+                            <span class="award-season">2018/19</span>
+                            <div class="award-info">
+                                <strong>AHL All-Star Game</strong>
+                                <span>Nominace na Utkání hvězd AHL v barvách Colorado Eagles</span>
+                            </div>
+                        </div>
+
+                        <div class="award-row">
+                            <span class="award-season">2017/18</span>
+                            <div class="award-info">
+                                <strong>Nejlepší brankář KHL &amp; 1. All-Star tým</strong>
+                                <span>Traktor Čeljabinsk – úspěšnost 94,6 % v ZČ a 94,9 % v play-off</span>
+                            </div>
+                        </div>
+
+                        <div class="award-row">
+                            <span class="award-season">2016/17</span>
+                            <div class="award-info">
+                                <strong>Nejlepší procentuální úspěšnost v KHL &amp; KHL All-Star Game</strong>
+                                <span>Traktor Čeljabinsk – rekordních 95,3 % zákroků a průměr 1,43 GAA</span>
+                            </div>
+                        </div>
+
+                        <div class="award-row">
+                            <span class="award-season">2014/15</span>
+                            <div class="award-info">
+                                <strong>MVP play-off &amp; Nejlepší brankář Extraligy</strong>
+                                <span>HC Verva Litvínov – 7 čistých kont v ZČ, 4 nuly a 95,3 % v play-off</span>
+                            </div>
+                        </div>
+
+                        <div class="award-row">
+                            <span class="award-season">2012/13</span>
+                            <div class="award-info">
+                                <strong>Nejlepší brankář Extraligy</strong>
+                                <span>HC Verva Litvínov – ocenění v první sezóně po příchodu do klubu</span>
+                            </div>
+                        </div>
+
+                        <div class="award-row">
+                            <span class="award-season">2010/11</span>
+                            <div class="award-info">
+                                <strong>Nejlepší úspěšnost zákroků v 1. lize</strong>
+                                <span>SK Horácká Slavia Třebíč – 95,2 % zákroků</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
+    <!-- DETAILNÍ MODÁLNÍ OKNO PO KLIKNUTÍ NA KLUB -->
+    <div class="career-modal" id="career-modal" role="dialog" aria-modal="true" aria-labelledby="modal-club" hidden>
+        <div class="modal-backdrop" id="modal-backdrop"></div>
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" id="modal-close" aria-label="Zavřít detail">✕</button>
+            <div class="modal-img-wrap">
+                <img src="" alt="" id="modal-img">
+                <span class="modal-league" id="modal-league"></span>
+            </div>
+            <div class="modal-body">
+                <span class="modal-years" id="modal-years"></span>
+                <h3 id="modal-club"></h3>
+                <p class="modal-stats" id="modal-stats"></p>
+                <p class="modal-desc" id="modal-desc"></p>
+            </div>
+        </div>
+    </div>
+
     <footer class="site-footer">
-        <p>2026 Daniel Svoboda | Zdroje: EliteProspects, NHL.com</p>
+        <p>2026 Daniel Svoboda | Zdroje: Hokej.cz, EliteProspects, NHL.com</p>
     </footer>
 
     <button id="back-to-top" class="back-to-top" aria-label="Zpět nahoru" title="Zpět nahoru">↑</button>
 
     <script src="js/script.js"></script>
+    <script src="js/kariera.js"></script>
 </body>
 </html>
