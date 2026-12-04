@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Biografie českého hokejového brankáře Pavla Francouze.">
-    <title>Bio | Pavel Francouz</title>
-    <link rel="icon" type="image/png" href="img/favicon.png">
+    <meta name="description" content="Fotogalerie českého hokejového brankáře Pavla Francouze – momentky ze zápasů, tréninků a oslav.">
+    <title>Galerie | Pavel Francouz</title>
+    <link rel="icon" type="image/png" href="img/pflogo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/galerie.css">
 </head>
 <body>
 
@@ -26,7 +27,6 @@
 
             <nav class="main-nav" id="main-nav" aria-label="Hlavní navigace">
                 <ul>
-                    <!-- Zvýraznění aktivní stránky podle zadání -->
                     <li><a href="bio.html">Bio</a></li>
                     <li><a href="kariera.html">Kariéra</a></li>
                     <li><a href="statistiky.html">Statistiky</a></li>
@@ -37,17 +37,202 @@
         </div>
     </header>
 
-    <main class="subpage-content">
-        <h1>Galerie</h1>
-        <p>Obsah této sekce se připravuje.</p>
+    <main class="gallery-page">
+        <section class="gallery-hero">
+            <span class="gallery-kicker">Momentky z kariéry</span>
+            <h1>Galerie</h1>
+            <p class="gallery-lead">
+                Kliknutím na libovolnou fotografii otevřete prohlížeč přes celou obrazovku s podporou klávesnice i automatické prezentace.
+            </p>
+
+            <!-- Ovládací lišta zobrazení -->
+            <div class="gallery-toolbar" aria-label="Ovládání galerie">
+                <div class="view-switcher" role="group" aria-label="Přepínač rozložení">
+                    <button type="button" class="toolbar-btn active" id="view-masonry" data-view="masonry">
+                        Přirozený poměr
+                    </button>
+                    <button type="button" class="toolbar-btn" id="view-grid" data-view="grid">
+                        Jednotná mřížka
+                    </button>
+                </div>
+
+                <button type="button" class="toolbar-btn btn-slideshow" id="start-slideshow">
+                    ▶ Spustit prezentaci
+                </button>
+            </div>
+        </section>
+
+        <!-- SAMOTNÁ GALERIE (12 FOTEK) -->
+        <section class="gallery-section" aria-label="Fotografie Pavla Francouze">
+            <div class="gallery-grid layout-masonry" id="gallery-grid">
+
+                <figure class="gallery-item">
+                    <button type="button" class="gallery-trigger" data-index="0" data-caption="Pavel Francouz – fotografie 1">
+                        <img src="img/1.jpg" alt="Pavel Francouz – fotografie 1" loading="lazy">
+                        <span class="gallery-overlay" aria-hidden="true">
+                            <span class="overlay-num">01</span>
+                            <span class="overlay-expand">Zvětšit ⤢</span>
+                        </span>
+                    </button>
+                </figure>
+
+                <figure class="gallery-item">
+                    <button type="button" class="gallery-trigger" data-index="1" data-caption="Pavel Francouz – fotografie 2">
+                        <img src="img/2.jpg" alt="Pavel Francouz – fotografie 2" loading="lazy">
+                        <span class="gallery-overlay" aria-hidden="true">
+                            <span class="overlay-num">02</span>
+                            <span class="overlay-expand">Zvětšit ⤢</span>
+                        </span>
+                    </button>
+                </figure>
+
+                <figure class="gallery-item">
+                    <button type="button" class="gallery-trigger" data-index="2" data-caption="Pavel Francouz – fotografie 3">
+                        <img src="img/3.jpg" alt="Pavel Francouz – fotografie 3" loading="lazy">
+                        <span class="gallery-overlay" aria-hidden="true">
+                            <span class="overlay-num">03</span>
+                            <span class="overlay-expand">Zvětšit ⤢</span>
+                        </span>
+                    </button>
+                </figure>
+
+                <figure class="gallery-item">
+                    <button type="button" class="gallery-trigger" data-index="3" data-caption="Pavel Francouz – fotografie 4">
+                        <img src="img/4.jpeg" alt="Pavel Francouz – fotografie 4" loading="lazy">
+                        <span class="gallery-overlay" aria-hidden="true">
+                            <span class="overlay-num">04</span>
+                            <span class="overlay-expand">Zvětšit ⤢</span>
+                        </span>
+                    </button>
+                </figure>
+
+                <figure class="gallery-item">
+                    <button type="button" class="gallery-trigger" data-index="4" data-caption="Pavel Francouz – fotografie 5">
+                        <img src="img/5.jpg" alt="Pavel Francouz – fotografie 5" loading="lazy">
+                        <span class="gallery-overlay" aria-hidden="true">
+                            <span class="overlay-num">05</span>
+                            <span class="overlay-expand">Zvětšit ⤢</span>
+                        </span>
+                    </button>
+                </figure>
+
+                <figure class="gallery-item">
+                    <button type="button" class="gallery-trigger" data-index="5" data-caption="Pavel Francouz – fotografie 6">
+                        <img src="img/6.jpg" alt="Pavel Francouz – fotografie 6" loading="lazy">
+                        <span class="gallery-overlay" aria-hidden="true">
+                            <span class="overlay-num">06</span>
+                            <span class="overlay-expand">Zvětšit ⤢</span>
+                        </span>
+                    </button>
+                </figure>
+
+                <figure class="gallery-item">
+                    <button type="button" class="gallery-trigger" data-index="6" data-caption="Pavel Francouz – fotografie 7">
+                        <img src="img/7.jpeg" alt="Pavel Francouz – fotografie 7" loading="lazy">
+                        <span class="gallery-overlay" aria-hidden="true">
+                            <span class="overlay-num">07</span>
+                            <span class="overlay-expand">Zvětšit ⤢</span>
+                        </span>
+                    </button>
+                </figure>
+
+                <figure class="gallery-item">
+                    <button type="button" class="gallery-trigger" data-index="7" data-caption="Pavel Francouz – fotografie 8">
+                        <img src="img/8.jpg" alt="Pavel Francouz – fotografie 8" loading="lazy">
+                        <span class="gallery-overlay" aria-hidden="true">
+                            <span class="overlay-num">08</span>
+                            <span class="overlay-expand">Zvětšit ⤢</span>
+                        </span>
+                    </button>
+                </figure>
+
+                <figure class="gallery-item">
+                    <button type="button" class="gallery-trigger" data-index="8" data-caption="Pavel Francouz – fotografie 9">
+                        <img src="img/9.jpg" alt="Pavel Francouz – fotografie 9" loading="lazy">
+                        <span class="gallery-overlay" aria-hidden="true">
+                            <span class="overlay-num">09</span>
+                            <span class="overlay-expand">Zvětšit ⤢</span>
+                        </span>
+                    </button>
+                </figure>
+
+                <figure class="gallery-item">
+                    <button type="button" class="gallery-trigger" data-index="9" data-caption="Pavel Francouz – fotografie 10">
+                        <img src="img/10.jpg" alt="Pavel Francouz – fotografie 10" loading="lazy">
+                        <span class="gallery-overlay" aria-hidden="true">
+                            <span class="overlay-num">10</span>
+                            <span class="overlay-expand">Zvětšit ⤢</span>
+                        </span>
+                    </button>
+                </figure>
+
+                <figure class="gallery-item">
+                    <button type="button" class="gallery-trigger" data-index="10" data-caption="Pavel Francouz – fotografie 11">
+                        <img src="img/11.jpeg" alt="Pavel Francouz – fotografie 11" loading="lazy">
+                        <span class="gallery-overlay" aria-hidden="true">
+                            <span class="overlay-num">11</span>
+                            <span class="overlay-expand">Zvětšit ⤢</span>
+                        </span>
+                    </button>
+                </figure>
+
+                <figure class="gallery-item">
+                    <button type="button" class="gallery-trigger" data-index="11" data-caption="Pavel Francouz – fotografie 12">
+                        <img src="img/12.jpg" alt="Pavel Francouz – fotografie 12" loading="lazy">
+                        <span class="gallery-overlay" aria-hidden="true">
+                            <span class="overlay-num">12</span>
+                            <span class="overlay-expand">Zvětšit ⤢</span>
+                        </span>
+                    </button>
+                </figure>
+
+            </div>
+        </section>
     </main>
 
+    <!-- LIGHTBOX (ZVĚTŠENÍ + PREZENTACE + PÁS NÁHLEDŮ) -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Prohlížeč fotografií" hidden>
+        <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+
+        <!-- Horní lišta lightboxu -->
+        <div class="lightbox-topbar">
+            <span class="lightbox-counter" id="lightbox-counter">01 / 12</span>
+            <div class="lightbox-actions">
+                <button type="button" class="lb-action-btn" id="lb-slideshow-toggle" aria-label="Spustit nebo pozastavit prezentaci">
+                    ▶ Prezentace
+                </button>
+                <button type="button" class="lb-close-btn" id="lightbox-close" aria-label="Zavřít prohlížeč">✕</button>
+            </div>
+        </div>
+
+        <!-- Progress bar při zapnuté prezentaci -->
+        <div class="slideshow-progress" id="slideshow-progress" aria-hidden="true">
+            <div class="slideshow-progress-bar" id="slideshow-progress-bar"></div>
+        </div>
+
+        <!-- Hlavní prostor s fotkou -->
+        <div class="lightbox-stage">
+            <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Předchozí fotografie">‹</button>
+
+            <figure class="lightbox-figure">
+                <img src="" alt="" id="lightbox-img">
+                <figcaption id="lightbox-caption"></figcaption>
+            </figure>
+
+            <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Další fotografie">›</button>
+        </div>
+
+        <!-- Spodní pás miniatur pro rychlé přepínání -->
+        <div class="lightbox-thumbs" id="lightbox-thumbs" aria-label="Rychlý výběr fotografie"></div>
+    </div>
+
     <footer class="site-footer">
-        <p>2026 Daniel Svoboda | Zdroje: EliteProspects, NHL.com</p>
+        <p>2026 Daniel Svoboda | Zdroje: Hokej.cz, EliteProspects, NHL.com</p>
     </footer>
 
     <button id="back-to-top" class="back-to-top" aria-label="Zpět nahoru" title="Zpět nahoru">↑</button>
 
     <script src="js/script.js"></script>
+    <script src="js/galerie.js"></script>
 </body>
 </html>

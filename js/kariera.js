@@ -44,21 +44,39 @@ document.addEventListener('DOMContentLoaded', () => {
         timelineItems.forEach(item => item.classList.add('in-view'));
     }
 
-    // === 3. SVÍTÍCÍ PROGRESS LINKA PŘI SCROLLOVÁNÍ ===
+// === 3. SVÍTÍCÍ PROGRESS LINKA PŘI SCROLLOVÁNÍ ===
     const timelineEl = document.getElementById('career-timeline');
     const progressEl = document.getElementById('timeline-progress');
 
     function updateTimelineProgress() {
         if (!timelineEl || !progressEl) return;
-        const rect = timelineEl.getBoundingClientRect();
-        const viewportMid = window.innerHeight * 0.55;
-        const scrolled = viewportMid - rect.top;
-        const clamped = Math.max(0, Math.min(rect.height, scrolled));
-        progressEl.style.height = `${clamped}px`;
+
+        const timelineRect = timelineEl.getBoundingClientRect();
+        if (timelineRect.height === 0) return; // Když je zrovna aktivní záložka Úspěchy
+
+        const dots = timelineEl.querySelectorAll('.timeline-dot');
+        if (dots.length < 2) return;
+
+        const firstDotRect = dots[0].getBoundingClientRect();
+        const lastDotRect = dots[dots.length - 1].getBoundingClientRect();
+
+        // Přesný střed prvního a posledního bodu na ose
+        const startY = (firstDotRect.top - timelineRect.top) + (firstDotRect.height / 2);
+        const endY = (lastDotRect.top - timelineRect.top) + (lastDotRect.height / 2);
+
+        // Poměr odscrollování stránky (0 = úplně nahoře, 1 = úplně dole)
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollProgress = maxScroll > 0
+            ? Math.max(0, Math.min(1, window.scrollY / maxScroll))
+            : 0;
+
+        const currentHeight = startY + scrollProgress * (endY - startY);
+        progressEl.style.height = `${currentHeight}px`;
     }
 
     window.addEventListener('scroll', updateTimelineProgress, { passive: true });
     window.addEventListener('resize', updateTimelineProgress);
+    window.addEventListener('load', updateTimelineProgress);
     updateTimelineProgress();
 
     // === 4. DETAILNÍ MODÁLNÍ OKNO PO KLIKNUTÍ NA KARTU ===

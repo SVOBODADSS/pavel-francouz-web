@@ -1,7 +1,7 @@
 /* === BARVY PRO STRÁNKU KARIÉRA === */
 :root {
-    --burgundy: #b8324a;
-    --burgundy-glow: rgba(184, 50, 74, 0.45);
+    --burgundy: #c9ae6d;
+    --burgundy-glow: rgba(201, 174, 109, 0.45);
     --timeline-line: rgba(56, 189, 248, 0.22);
     --timeline-glow: #38bdf8;
     --gold: #c9ae6d;
@@ -332,8 +332,8 @@
 }
 
 .trophy-highlight {
-    border-color: rgba(201, 174, 109, 0.32);
-    background: linear-gradient(155deg, rgba(184, 50, 74, 0.14), #0a101f 65%);
+    border-color: rgba(201, 174, 109, 0.35);
+    background: linear-gradient(155deg, rgba(201, 174, 109, 0.14), #0a101f 65%);
 }
 
 .trophy-year {
@@ -460,7 +460,9 @@
 }
 
 .modal-close:hover {
-    background-color: var(--burgundy);
+    background-color: var(--gold);
+    border-color: var(--gold);
+    color: #070c17;
     transform: rotate(90deg);
 }
 
@@ -484,8 +486,8 @@
     bottom: 14px;
     padding: 0.3rem 0.75rem;
     border-radius: 999px;
-    background-color: var(--burgundy);
-    color: #fff;
+    background-color: var(--gold);
+    color: #070c17;
     font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.8px;
