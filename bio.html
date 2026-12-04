@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Biografie českého hokejového brankáře Pavla Francouze.">
+    <meta name="description" content="Biografie českého hokejového brankáře Pavla Francouze – základní údaje, přehled klubů, styl chytání a zajímavosti z kariéry i mimo led.">
     <title>Bio | Pavel Francouz</title>
-    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="icon" type="image/png" href="img/pflogo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/bio.css">
 </head>
 <body>
 
@@ -26,7 +27,6 @@
 
             <nav class="main-nav" id="main-nav" aria-label="Hlavní navigace">
                 <ul>
-                    <!-- Zvýraznění aktivní stránky podle zadání -->
                     <li><a href="bio.html" class="active" aria-current="page">Bio</a></li>
                     <li><a href="kariera.html">Kariéra</a></li>
                     <li><a href="statistiky.html">Statistiky</a></li>
@@ -37,17 +37,243 @@
         </div>
     </header>
 
-    <main class="subpage-content">
-        <h1>Bio</h1>
-        <p>Obsah této sekce se připravuje.</p>
+    <main>
+        <!-- 1. SEKCE: PROFILOVÝ PŘEHLED VE STYLU MOCKUPU -->
+        <section class="bio-hero" aria-label="Základní profil Pavla Francouze">
+            <div class="bio-hero-inner">
+
+                <!-- Levá strana: BIO karta (narození, fyzické údaje, kluby) -->
+                <div class="bio-sheet">
+                    <h1 class="bio-title">Bio</h1>
+
+                    <dl class="bio-facts">
+                        <div class="fact-row">
+                            <dt>Narozen</dt>
+                            <dd>3. 6. 1990 <span class="age-badge" id="player-age"></span></dd>
+                        </div>
+                        <div class="fact-row">
+                            <dt>Místo narození</dt>
+                            <dd>Plzeň, Česko</dd>
+                        </div>
+                        <div class="fact-row">
+                            <dt>Výška</dt>
+                            <dd>182 cm</dd>
+                        </div>
+                        <div class="fact-row">
+                            <dt>Váha</dt>
+                            <dd>81 kg</dd>
+                        </div>
+                        <div class="fact-row">
+                            <dt>Lapačka</dt>
+                            <dd>Pravá (opačný gard)</dd>
+                        </div>
+                        <div class="fact-row">
+                            <dt>Číslo dresu</dt>
+                            <dd>39 / 33</dd>
+                        </div>
+                        <div class="fact-row">
+                            <dt>Draft NHL</dt>
+                            <dd>Nedraftován</dd>
+                        </div>
+                    </dl>
+
+                    <div class="bio-divider" aria-hidden="true"></div>
+
+                    <div class="bio-clubs">
+                        <span class="clubs-label">Kluby</span>
+                        <ul class="clubs-list">
+                            <li>
+                                <span class="club-title">HC Plzeň</span>
+                                <span class="club-years">2008 – 2010</span>
+                            </li>
+                            <li>
+                                <span class="club-title">HC Tábor</span>
+                                <span class="club-years">2009 – 2010</span>
+                            </li>
+                            <li>
+                                <span class="club-title">SK Horácká Slavia Třebíč</span>
+                                <span class="club-years">2009 – 2011</span>
+                            </li>
+                            <li>
+                                <span class="club-title">HC Slovan Ústečtí Lvi</span>
+                                <span class="club-years">2010 – 2012</span>
+                            </li>
+                            <li>
+                                <span class="club-title">HC Oceláři Třinec</span>
+                                <span class="club-years">2011 – 2012</span>
+                            </li>
+                            <li>
+                                <span class="club-title">HC Verva Litvínov</span>
+                                <span class="club-years">2012 – 2015</span>
+                            </li>
+                            <li>
+                                <span class="club-title">Traktor Čeljabinsk</span>
+                                <span class="club-years">2015 – 2018</span>
+                            </li>
+                            <li>
+                                <span class="club-title">Colorado Eagles</span>
+                                <span class="club-years">2018 – 2022</span>
+                            </li>
+                            <li>
+                                <span class="club-title">Colorado Avalanche</span>
+                                <span class="club-years">2018 – 2023</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pravá strana: Infokarta jako na moderní Wikipedii -->
+                <aside class="bio-profile-card" aria-label="Rychlý přehled hráče">
+                    <div class="profile-photo-wrap">
+                        <img src="img/colorado.jpeg" alt="Pavel Francouz v dresu Colorado Avalanche">
+                        <span class="jersey-tag">#39</span>
+                    </div>
+                    <div class="profile-card-body">
+                        <h2>Pavel Francouz</h2>
+                        <p class="profile-subtitle">Český hokejový brankář &bull; „Frankie“</p>
+                        <div class="profile-tags">
+                            <span class="profile-tag tag-gold">Stanley Cup 2022</span>
+                            <span class="profile-tag">Mistr ELH 2015</span>
+                            <span class="profile-tag">ZOH 2018</span>
+                        </div>
+                        <a href="#encyklopedie" class="profile-jump-btn">Číst životopis ↓</a>
+                    </div>
+                </aside>
+
+            </div>
+        </section>
+
+        <!-- 2. SEKCE: GRAFICKY VYLEPŠENÁ WIKIPEDIE -->
+        <section id="encyklopedie" class="wiki-section" aria-label="Podrobná biografie">
+            <div class="wiki-layout">
+
+                <!-- Levý připnutý obsah (Wikipedia TOC) -->
+                <aside class="wiki-sidebar" aria-label="Obsah stránky">
+                    <div class="wiki-toc">
+                        <div class="toc-header">
+                            <span class="toc-kicker">Obsah</span>
+                            <span class="toc-percent" id="read-percent">0 %</span>
+                        </div>
+                        <div class="toc-progress-track" aria-hidden="true">
+                            <div class="toc-progress-fill" id="read-progress"></div>
+                        </div>
+                        <nav aria-label="Kapitoly životopisu">
+                            <ul class="toc-list">
+                                <li><a href="#uvod" class="toc-link active"><span>01</span> Kdo je Pavel Francouz</a></li>
+                                <li><a href="#cesta" class="toc-link"><span>02</span> Cesta nedraftovaného brankáře</a></li>
+                                <li><a href="#styl" class="toc-link"><span>03</span> Opačný gard a styl chytání</a></li>
+                                <li><a href="#stanley-cup" class="toc-link"><span>04</span> Stanley Cup a neporazitelnost</a></li>
+                                <li><a href="#mimo-led" class="toc-link"><span>05</span> Život po kariéře a mimo led</a></li>
+                                <li><a href="#zajimavosti" class="toc-link"><span>06</span> Zajímavosti v kostce</a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                </aside>
+
+                <!-- Pravá část: Články a zajímavosti -->
+                <div class="wiki-content">
+
+                    <article id="uvod" class="wiki-article reveal">
+                        <span class="chapter-num">01</span>
+                        <h2>Kdo je Pavel Francouz</h2>
+                        <p class="wiki-lead">
+                            <strong>Pavel Francouz</strong> je bývalý český hokejový brankář, který se bez průchodu draftem NHL vypracoval z první české ligy až k zisku <strong>Stanley Cupu</strong> s Colorado Avalanche.
+                        </p>
+                        <p>
+                            Během patnáctileté seniorské kariéry si získal pověst mimořádně klidného a spolehlivého gólmana, který dokáže naskočit do nejtěžších zápasů play-off bez známek nervozity. V Česku se nesmazatelně zapsal do historie Litvínova, v Rusku patřil mezi absolutní špičku KHL a v reprezentaci byl jedničkou na zimní olympiádě v Pchjongčchangu.
+                        </p>
+                    </article>
+
+                    <article id="cesta" class="wiki-article reveal">
+                        <span class="chapter-num">02</span>
+                        <h2>Cesta nedraftovaného brankáře</h2>
+                        <p>
+                            S hokejem začínal v rodné Plzni, kde už v osmnácti letech naskočil do Extraligy. Na pevné místo v nejvyšší soutěži si ale musel počkat – další roky trpělivě sbíral zkušenosti na hostováních v první lize v Táboře, Třebíči a Ústí nad Labem. Právě tam vyrostl v gólmana, který dokázal sám rozhodovat celé série.
+                        </p>
+                        <p>
+                            Zlom přišel po přestupu do <strong>HC Verva Litvínov</strong>. Vrcholem tříletého působení byla sezóna 2014/15: Francouz dovedl klub k historicky prvnímu extraligovému titulu, v rozhodujícím sedmém finále v Třinci vychytal čisté konto (2:0) a odnesl si cenu pro nejužitečnějšího hráče play-off. Odtud vedla cesta do Traktoru Čeljabinsk v KHL, kde dvakrát ovládl brankářské statistiky a otevřel si dveře do NHL.
+                        </p>
+
+                        <blockquote class="wiki-quote">
+                            „Nikdy mě nedraftovali, takže jsem si každou šanci musel vychytat odspodu. O to víc jsem si pak vážil každého zápasu v NHL.“
+                        </blockquote>
+                    </article>
+
+                    <article id="styl" class="wiki-article reveal">
+                        <span class="chapter-num">03</span>
+                        <h2>Opačný gard a styl chytání</h2>
+                        <p>
+                            Jedním z nejvýraznějších poznávacích znaků Pavla Francouze je takzvaný <strong>opačný gard</strong> – lapačku nosí na pravé ruce a vyrážečku s hokejkou na levé. V profesionálním hokeji chytá tímto způsobem jen malá část brankářů, což pro střelce zvyklé na klasický gard znamená nepříjemnou změnu úhlů i návyků.
+                        </p>
+                        <p>
+                            Navzdory na dnešní poměry skromnější výšce (182 cm) vynikal výborným čtením hry, rychlým přesunem u tyček a klidem při dorážkách. Místo divokých zákroků spoléhal na přesné poziční postavení a chladnou hlavu, kterou si udržoval i pod tlakem.
+                        </p>
+                    </article>
+
+                    <article id="stanley-cup" class="wiki-article reveal">
+                        <span class="chapter-num">04</span>
+                        <h2>Stanley Cup a neporazitelnost</h2>
+                        <p>
+                            V roce 2018 podepsal ve 28 letech smlouvu s <strong>Colorado Avalanche</strong>. Po aklimatizaci na farmě u Colorado Eagles se rychle stal klíčovou součástí prvního týmu. Fanoušci v Denveru si ho okamžitě oblíbili pod přezdívkou <em>„Frankie“</em>.
+                        </p>
+                        <p>
+                            Nejslavnější kapitolu napsal v play-off 2022. Když se zranila týmová jednička Darcy Kuemper, Francouz bez zaváhání převzal brankoviště. Ve finále Západní konference vynuloval obávaný útok Edmontonu v čele s Connorem McDavidem, vyhrál všech šest zápasů, do kterých nastoupil (bilance <strong>6–0</strong>), a v červnu 2022 zvedl nad hlavu slavný Stanley Cup.
+                        </p>
+                    </article>
+
+                    <article id="mimo-led" class="wiki-article reveal">
+                        <span class="chapter-num">05</span>
+                        <h2>Život po kariéře a mimo led</h2>
+                        <p>
+                            V závěru kariéry ho opakovaně brzdila vleklá zranění kolen, kvůli nimž vynechal celý ročník 2023/24. Na jaře 2024 oficiálně oznámil konec aktivní hráčské kariéry, u hokeje ale zůstal – působí jako televizní expert a spolupracuje s organizací Colorado Avalanche v roli evropského skauta brankářů.
+                        </p>
+                        <p>
+                            Mimo led je známý především svou velkou vášní pro letectví. Během kariéry si udělal <strong>pilotní průkaz</strong> a ve volném čase usedá za knipl malých sportovních letadel, kde podle svých slov našel stejný klid a soustředění jako v brankovišti.
+                        </p>
+                    </article>
+
+                    <article id="zajimavosti" class="wiki-article reveal">
+                        <span class="chapter-num">06</span>
+                        <h2>Zajímavosti v kostce</h2>
+                        <div class="facts-cards-grid">
+                            <div class="fun-fact-card">
+                                <span class="fun-fact-icon" aria-hidden="true">🧤</span>
+                                <h3>Vzácný opačný gard</h3>
+                                <p>Chytal s lapačkou na pravé ruce. V NHL patřil k hrstce brankářů s tímto stylem, což střelcům pravidelně komplikovalo zakončení.</p>
+                            </div>
+
+                            <div class="fun-fact-card">
+                                <span class="fun-fact-icon" aria-hidden="true">🏆</span>
+                                <h3>Perfektní bilance 6–0</h3>
+                                <p>Při cestě za Stanley Cupem 2022 neprohrál ani jeden zápas a stal se prvním gólmanem Avalanche s nulou ve finále konference od Patricka Roye (2002).</p>
+                            </div>
+
+                            <div class="fun-fact-card">
+                                <span class="fun-fact-icon" aria-hidden="true">✈️</span>
+                                <h3>Pilot ve volném čase</h3>
+                                <p>Kromě hokejové výstroje si rozumí i s kokpitem – je držitelem pilotního průkazu pro malá sportovní letadla.</p>
+                            </div>
+
+                            <div class="fun-fact-card">
+                                <span class="fun-fact-icon" aria-hidden="true">🧱</span>
+                                <h3>Nula v 7. finále</h3>
+                                <p>Rozhodující sedmý zápas finále Extraligy 2015 v Třinci vychytal s nulou (2:0) a přinesl Litvínovu historicky první titul.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer">
-        <p>2026 Daniel Svoboda | Zdroje: EliteProspects, NHL.com</p>
+        <p>2026 Daniel Svoboda | Zdroje: Hokej.cz, EliteProspects, NHL.com</p>
     </footer>
 
     <button id="back-to-top" class="back-to-top" aria-label="Zpět nahoru" title="Zpět nahoru">↑</button>
 
     <script src="js/script.js"></script>
+    <script src="js/bio.js"></script>
 </body>
 </html>
